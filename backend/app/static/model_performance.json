@@ -1,0 +1,47 @@
+{
+  "source": "Recorded from the Colab notebook outputs (Cells 27-29). Update this file if you retrain.",
+  "dataset": {
+    "name": "CERT Insider Threat r4.2",
+    "kaggle_mirror": "andrihjonior/cert-insider-threat-dataset-r4-2",
+    "user_days": 330285, "malicious_user_days": 1364, "malicious_rate_percent": 0.413,
+    "users": 1000, "insiders": 70, "features": 32,
+    "labels": "Every day inside an insider's attack window is labelled malicious (day-level labels)."
+  },
+  "validation": "5-fold StratifiedGroupKFold split by user (no user appears in both train and test), seed 42",
+  "models": [
+    {"name": "Isolation Forest", "type": "unsupervised", "roc_auc": 0.807, "roc_auc_std": 0.009, "pr_auc": 0.016, "pr_auc_std": 0.008},
+    {"name": "Random Forest", "type": "supervised", "roc_auc": 0.980, "roc_auc_std": 0.015, "pr_auc": 0.627, "pr_auc_std": 0.064},
+    {"name": "XGBoost", "type": "supervised", "roc_auc": 0.990, "roc_auc_std": 0.008, "pr_auc": 0.701, "pr_auc_std": 0.056, "primary": true}
+  ],
+  "thresholds": [
+    {"threshold": 0.1, "insiders_caught": 69, "insiders_total": 70, "normal_users_flagged": 79, "normal_users_total": 930, "false_alerts_per_1000_normal_days": 2.5},
+    {"threshold": 0.3, "insiders_caught": 66, "insiders_total": 70, "normal_users_flagged": 52, "normal_users_total": 930, "false_alerts_per_1000_normal_days": 1.0},
+    {"threshold": 0.5, "insiders_caught": 65, "insiders_total": 70, "normal_users_flagged": 36, "normal_users_total": 930, "false_alerts_per_1000_normal_days": 0.5},
+    {"threshold": 0.7, "insiders_caught": 63, "insiders_total": 70, "normal_users_flagged": 26, "normal_users_total": 930, "false_alerts_per_1000_normal_days": 0.2},
+    {"threshold": 0.9, "insiders_caught": 61, "insiders_total": 70, "normal_users_flagged": 10, "normal_users_total": 930, "false_alerts_per_1000_normal_days": 0.1}
+  ],
+  "threshold_note": "'Caught' means at least one flagged day inside the insider's attack window. Thresholds were chosen from the same out-of-fold scores they are reported on.",
+  "feature_ablation_xgboost_pr_auc": [
+    {"feature_set": "Raw daily counts only", "pr_auc": 0.189},
+    {"feature_set": "Safe 14-day rolling baselines (no web)", "pr_auc": 0.658},
+    {"feature_set": "Final set: + off-hours/job-site/file-sharing web features", "pr_auc": 0.701}
+  ],
+  "excluded_feature": "web_n (daily web visit total) was removed: it reached PR-AUC 0.95 but normal users have an identical visit count every day in this dataset, so it is a data artefact, not behaviour.",
+  "shap_top_features": [
+    {"feature": "usb_days_30", "mean_abs_shap": 6.1742},
+    {"feature": "mail_n_s14", "mean_abs_shap": 1.1377},
+    {"feature": "web_job", "mean_abs_shap": 0.9623},
+    {"feature": "usb_n", "mean_abs_shap": 0.8824},
+    {"feature": "usb_n_s14", "mean_abs_shap": 0.6768},
+    {"feature": "web_job_s14", "mean_abs_shap": 0.6683},
+    {"feature": "logon_off_s14", "mean_abs_shap": 0.5362},
+    {"feature": "mail_attach", "mean_abs_shap": 0.3915},
+    {"feature": "mail_n", "mean_abs_shap": 0.3891},
+    {"feature": "logon_n_s14", "mean_abs_shap": 0.3726}
+  ],
+  "limitations": [
+    "CERT is synthetic data; real organisations are noisier and patterns are less clean.",
+    "Only 70 insiders, with day-level labels, so scores have wide uncertainty.",
+    "Risk-level cut-offs (High >= 70, Medium 30-70) are a design choice made on the same out-of-fold scores."
+  ]
+}
