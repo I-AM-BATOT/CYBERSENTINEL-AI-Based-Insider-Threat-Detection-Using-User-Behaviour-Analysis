@@ -6,6 +6,7 @@ import Analytics from '@/pages/Analytics'
 import EmployeeDetail from '@/pages/EmployeeDetail'
 import Employees from '@/pages/Employees'
 import Live from '@/pages/Live'
+import Monitor from '@/pages/Monitor'
 import Login from '@/pages/Login'
 import Overview from '@/pages/Overview'
 import UserDetail from '@/pages/UserDetail'
@@ -23,7 +24,8 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<Protected />}>
-            <Route index element={<Overview />} />
+            <Route index element={<Monitor />} />
+            <Route path="overview" element={<Overview />} />
             <Route path="alerts" element={<Alerts />} />
             <Route path="users" element={<Users />} />
             <Route path="users/:id" element={<UserDetail />} />

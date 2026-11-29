@@ -4,11 +4,11 @@ import { useAuth } from '@/auth'
 import { cn } from '@/lib/utils'
 
 const NAV = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/', label: 'Live Monitor', icon: Activity },
+  { to: '/overview', label: 'Overview', icon: LayoutDashboard },
   { to: '/alerts', label: 'Alerts', icon: Bell },
   { to: '/users', label: 'Users', icon: Users },
   { to: '/employees', label: 'Employees', icon: UserPlus },
-  { to: '/live', label: 'Live feed', icon: Activity },
   { to: '/analytics', label: 'Analytics', icon: TrendingUp },
 ]
 

@@ -7,7 +7,7 @@ from fastapi.responses import RedirectResponse
 
 from . import database
 from .config import settings
-from .routers import alerts, auth, employees, export, live, overview, scoring, stream, users
+from .routers import alerts, auth, employees, export, live, monitor, overview, scoring, stream, users
 from .services.model import model_service
 from .services.store import store
 from .services.stream import engine
@@ -29,7 +29,7 @@ app = FastAPI(title="CyberSentinel API", version="1.0.0", lifespan=lifespan,
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
 
-for r in (auth.router, overview.router, users.router, alerts.router, scoring.router, export.router, live.router, stream.router, employees.router):
+for r in (auth.router, overview.router, users.router, alerts.router, scoring.router, export.router, live.router, stream.router, employees.router, monitor.router):
     app.include_router(r)
 
 

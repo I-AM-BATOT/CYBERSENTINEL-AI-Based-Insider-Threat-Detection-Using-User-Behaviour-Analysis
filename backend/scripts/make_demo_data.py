@@ -26,7 +26,7 @@ def simulate(n_users: int, n_days: int, seed: int):
     users = [f"DEMO{i:04d}" for i in range(n_users)]
     insiders = set(rng.choice(users, size=max(3, n_users // 10), replace=False))
     start = pd.Timestamp("2010-02-01")
-    days = [d for d in pd.date_range(start, periods=n_days) if d.dayofweek < 5]
+    days = [d for d in pd.date_range(start, periods=n_days) if d.day_of_week < 5]
     windows = {}
     for u in insiders:
         s = int(rng.integers(len(days) // 2, len(days) - 12))

@@ -64,7 +64,7 @@ class DayAcc:
             "usb_n": self.usb_n, "usb_off": self.usb_off, "file_n": self.file_n, "file_off": self.file_off,
             "file_exe": self.file_exe, "mail_n": self.mail_n, "mail_bytes": self.mail_bytes,
             "mail_attach": self.mail_attach, "mail_ext": self.mail_ext, "mail_off": self.mail_off,
-            "is_weekend": int(self.day.dayofweek >= 5),
+            "is_weekend": int(self.day.day_of_week >= 5),
             "web_off": self.web_off, "web_job": self.web_job, "web_cloud": self.web_cloud,
         }
 
